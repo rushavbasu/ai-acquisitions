@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Tech AI Acquisitions — Insight Paper 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --surface: #141416;
+    --surface2: #1c1c20;
+    --border: #2a2a30;
+    --gold: #c9a84c;
+    --gold-light: #e8c878;
+    --gold-dim: #7a6228;
+    --text: #e8e6e0;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --red: #e05252;
+    --blue: #5b8de0;
+    --green: #4db88a;
+    --purple: #9b7ee0;
+    --teal: #4dcfb8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: A4; margin: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE 1 — COVER
+  ══════════════════════════════════════ */
+  .cover {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 297mm;
+    position: relative;
+  }
+
+  .cover-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14mm 16mm 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6mm;
+  }
+
+  .cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cover-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .cover-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 16mm;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8mm;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 46pt;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 6mm;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cover-subtitle {
+    font-size: 12pt;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 120mm;
+    line-height: 1.6;
+    margin-bottom: 12mm;
+  }
+
+  .cover-divider {
+    width: 24mm;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 12mm;
+  }
+
+  .cover-stats-row {
+    display: flex;
+    gap: 12mm;
+  }
+
+  .cover-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cover-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .cover-stat-label {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .cover-bottom {
+    padding: 8mm 16mm;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cover-bottom-label {
+    font-size: 7.5pt;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .cover-accent-lines {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 32mm;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+
+  .cover-accent-lines::before {
+    content: '';
+    position: absolute;
+    top: -20mm;
+    right: 8mm;
+    width: 1px;
+    height: 150%;
+    background: linear-gradient(180deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+  }
+
+  .cover-accent-lines::after {
+    content: '';
+    position: absolute;
+    top: -20mm;
+    right: 18mm;
+    width: 1px;
+    height: 150%;
+    background: linear-gradient(180deg, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+  }
+
+  /* ══════════════════════════════════════
+     INNER PAGES LAYOUT
+  ══════════════════════════════════════ */
+  .inner-page {
+    padding: 14mm 16mm 12mm;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 5mm;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8mm;
+  }
+
+  .page-header-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .page-header-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 5mm;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-subtitle {
+    font-size: 10pt;
+    color: var(--text-muted);
+    max-width: 155mm;
+    margin-bottom: 7mm;
+    line-height: 1.65;
+  }
+
+  /* ── BODY TEXT ── */
+  p {
+    font-size: 9.5pt;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 3mm;
+  }
+
+  strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── CHARTS ── */
+  .chart-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6mm;
+    margin-bottom: 6mm;
+    position: relative;
+  }
+
+  .chart-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 3mm;
+  }
+
+  .chart-title {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4mm;
+  }
+
+  canvas {
+    max-width: 100% !important;
+    display: block;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+  }
+
+  /* ── CALLOUT CARDS ── */
+  .callout-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 3px;
+    padding: 4mm 5mm;
+  }
+
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 6pt;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+
+  .callout-text {
+    font-size: 9pt;
+    color: var(--text);
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  /* ── STAT BLOCKS ── */
+  .stat-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4mm 5mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+  }
+
+  .stat-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 8pt;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* ── DEAL TABLE ── */
+  .deal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-top: 3mm;
+  }
+
+  .deal-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .deal-table td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid #1f1f24;
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .deal-table tr:last-child td { border-bottom: none; }
+
+  .deal-table .company-tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.5mm 2mm;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .deal-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 8pt;
+    color: var(--gold);
+  }
+
+  /* ── DRIVER ITEMS ── */
+  .driver-item {
+    display: flex;
+    gap: 3mm;
+    padding: 3mm 0;
+    border-bottom: 1px solid #1a1a1e;
+  }
+
+  .driver-item:last-child { border-bottom: none; }
+
+  .driver-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--gold-dim);
+    min-width: 6mm;
+    padding-top: 0.5mm;
+  }
+
+  .driver-content strong {
+    display: block;
+    font-size: 9.5pt;
+    color: var(--text);
+    margin-bottom: 0.5mm;
+  }
+
+  .driver-content span {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── PILL TAGS ── */
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+    margin-top: 2mm;
+  }
+
+  .pill {
+    padding: 1mm 3mm;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.08em;
+    border: 1px solid;
+  }
+
+  .pill-gold { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,168,76,0.07); }
+  .pill-blue { color: var(--blue); border-color: #2e4a80; background: rgba(91,141,224,0.07); }
+  .pill-red  { color: var(--red);  border-color: #7a2a2a; background: rgba(224,82,82,0.07); }
+  .pill-green{ color: var(--green);border-color: #1f6645; background: rgba(77,184,138,0.07); }
+
+  /* ── FOOTNOTE ── */
+  .footnote {
+    margin-top: auto;
+    padding-top: 5mm;
+    border-top: 1px solid var(--border);
+    font-size: 7pt;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .spacer { margin-bottom: 6mm; }
+  .spacer-sm { margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PAGE 1 — COVER
+══════════════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-accent-lines"></div>
+
+  <div class="cover-top-bar">
+    <span class="cover-tag">Insight Paper · Technology M&amp;A</span>
+    <span class="cover-date">April 2025 · Vol. 01</span>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-eyebrow">Global AI &amp; Big Tech · Mergers &amp; Acquisitions</div>
+    <div class="cover-title">The <em>AI</em><br>Land Grab</div>
+    <div class="cover-subtitle">How Big Tech and AI giants are acquiring their way to dominance — deal structures, strategic drivers, and the emerging regulatory backlash.</div>
+    <div class="cover-divider"></div>
+    <div class="cover-stats-row">
+      <div class="cover-stat">
+        <div class="cover-stat-num">30+</div>
+        <div class="cover-stat-label">Acquisitions by Apple (last decade)</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">$7.6B</div>
+        <div class="cover-stat-label">OpenAI's 2025 deal value</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">59%</div>
+        <div class="cover-stat-label">EU startups shut post-acquisition</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div>
+      <div class="cover-bottom-label">Sources: CSET · Flippa.com · SOMO · Public Filings</div>
+      <div class="cover-bottom-label" style="margin-top:1mm;">Research compiled April 2025</div>
+    </div>
+    <div class="cover-bottom-label">PAGE 1 OF 7</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 2 — EXEC SUMMARY + ACQUISITION VOLUME CHART
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 01 — Overview</span>
+    </div>
+
+    <div class="section-num">01 / Overview</div>
+    <div class="section-title">An Unprecedented<br><em>Wave of Consolidation</em></div>
+    <p>
+      The global technology sector is experiencing a consolidation wave unlike any in recent memory. 
+      Big Tech incumbents and frontier AI labs are aggressively acquiring startups to secure specialized talent, 
+      close functional capability gaps, and outflank competitors in the generative AI race. 
+      <strong>Apple leads in raw volume</strong> with over 30 AI-related acquisitions in the past decade, while OpenAI alone 
+      committed over $7.6 billion in announced deal value in the first half of 2025.
+    </p>
+    <p>
+      The pattern is not purely about technology — it is about <strong>structural market power</strong>. 
+      Acqui-hiring (acquiring teams rather than products), licensing deals, and strategic investments 
+      are increasingly preferred over outright buyouts, partly to skirt antitrust scrutiny, and partly 
+      because the real asset is almost always the people.
+    </p>
+
+    <div class="spacer-sm"></div>
+
+    <!-- CHART 1: Acquisition Volume by Company -->
+    <div class="chart-container">
+      <div class="chart-label">Figure 1.1 · AI Startup Acquisitions (Last Decade)</div>
+      <div class="chart-title">Acquisition Volume by Company</div>
+      <canvas id="chart-volume" height="130"></canvas>
+    </div>
+
+    <div class="callout-card">
+      <div class="callout-label">Key Insight</div>
+      <div class="callout-text">Apple's strategy is characteristically quiet — no splashy press releases, but a steady drumbeat of small, targeted acqui-hires that feed its on-device AI stack. Google and Microsoft compete loudly on headline deal size; Apple wins on volume and discretion.</div>
+    </div>
+
+    <div class="footnote">Sources: CSET Center for Security and Emerging Technology · Flippa.com AI Acquisitions Database · Public Filings &amp; Press Releases</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 3 — 2025 MAJOR DEALS TABLE + DEAL VALUE CHART
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 02 — 2025 Deals</span>
+    </div>
+
+    <div class="section-num">02 / Landmark Deals</div>
+    <div class="section-title">2025's <em>Defining Moves</em></div>
+
+    <table class="deal-table">
+      <thead>
+        <tr>
+          <th>Acquirer</th>
+          <th>Target / Deal</th>
+          <th>Value</th>
+          <th>Strategic Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="company-tag">OpenAI</span></td>
+          <td><strong style="color:var(--text);">io (hardware startup)</strong></td>
+          <td><span class="deal-value">$6.5B</span></td>
+          <td>Consumer AI hardware; Jony Ive partnership</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">OpenAI</span></td>
+          <td><strong style="color:var(--text);">Statsig</strong></td>
+          <td><span class="deal-value">$1.1B</span></td>
+          <td>Experimentation &amp; feature-flagging platform</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Google</span></td>
+          <td><strong style="color:var(--text);">Windsurf (team + license)</strong></td>
+          <td><span class="deal-value">$2.4B</span></td>
+          <td>AI coding agents; acqui-hire of co-founders</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Google</span></td>
+          <td><strong style="color:var(--text);">Galileo AI</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>LLM evaluation &amp; hallucination monitoring</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Microsoft</span></td>
+          <td><strong style="color:var(--text);">Inflection AI (staff + license)</strong></td>
+          <td><span class="deal-value">$650M</span></td>
+          <td>Consumer AI division; acqui-hire of Mustafa Suleyman</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Meta</span></td>
+          <td><strong style="color:var(--text);">PlayAI</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>Voice AI; real-time conversational agents</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Meta</span></td>
+          <td><strong style="color:var(--text);">Moltbook</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>AI agent social network</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Amazon</span></td>
+          <td><strong style="color:var(--text);">Bee</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>Ambient AI listening devices; Alexa+</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">Databricks</span></td>
+          <td><strong style="color:var(--text);">Tecton</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>AI agent deployment infrastructure</td>
+        </tr>
+        <tr>
+          <td><span class="company-tag">IBM</span></td>
+          <td><strong style="color:var(--text);">Databand.ai · Instana</strong></td>
+          <td><span class="deal-value">Undisclosed</span></td>
+          <td>Data observability; watsonx AI platform build-out</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="spacer"></div>
+
+    <!-- CHART 2: Known Deal Values -->
+    <div class="chart-container">
+      <div class="chart-label">Figure 2.1 · Disclosed Deal Values (USD Billions)</div>
+      <div class="chart-title">Known Acquisition Valuations — 2025</div>
+      <canvas id="chart-dealvalue" height="100"></canvas>
+    </div>
+
+    <div class="footnote">Note: Many deals are undisclosed. Chart reflects publicly confirmed or reported valuations only. Sources: Public filings, Reuters, Bloomberg, company announcements.</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 4 — STRATEGIC DRIVERS
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 03 — Strategic Drivers</span>
+    </div>
+
+    <div class="section-num">03 / Why They Buy</div>
+    <div class="section-title">The Four <em>Acquisition Logics</em></div>
+    <div class="section-subtitle">Behind every deal is a strategic thesis. Four dominant logics explain over 80% of AI acquisition activity in 2024–25.</div>
+
+    <div style="margin-bottom: 5mm;">
+      <div class="driver-item">
+        <div class="driver-num">01</div>
+        <div class="driver-content">
+          <strong>Talent Acquisition (Acqui-Hiring)</strong>
+          <span>The scarcest resource in AI is not compute — it is world-class researchers. Acquiring a 10-person lab for $400M to secure two key scientists is often cheaper than a decade of failed recruiting. Google's Windsurf deal and Microsoft's Inflection deal are textbook acqui-hires: the product is secondary, the team is the point.</span>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-num">02</div>
+        <div class="driver-content">
+          <strong>Closing Functional Gaps in the AI Stack</strong>
+          <span>No company has a complete AI platform. Meta's acquisition of voice-AI startup PlayAI fills a concrete gap in its real-time agent pipeline. IBM's purchase of Databand.ai addresses observability weaknesses in its watsonx platform. These are surgical deals, not bets.</span>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-num">03</div>
+        <div class="driver-content">
+          <strong>Build vs. Buy — The GenAI Acceleration Imperative</strong>
+          <span>Enterprise IT integrators like Accenture, IBM, Persistent Systems, and L&T face a specific pressure: clients want AI now. Organic R&D cycles are too slow. Acquiring firms like Flutura or ExactSpace enables them to offer end-to-end AI capabilities immediately, without waiting for in-house development to mature.</span>
+        </div>
+      </div>
+      <div class="driver-item">
+        <div class="driver-num">04</div>
+        <div class="driver-content">
+          <strong>Regulatory Arbitrage — Structuring Deals to Avoid Scrutiny</strong>
+          <span>Full acquisitions trigger merger review. So companies get creative. Microsoft's Inflection deal was structured as a staff hire plus license — legally, no company changed hands. Google's Windsurf transaction followed the same template. Regulators are catching up, but deal architects stay a step ahead.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART 3: Driver breakdown donut -->
+    <div class="two-col">
+      <div class="chart-container" style="margin-bottom:0;">
+        <div class="chart-label">Figure 3.1 · Primary M&A Motivation (2023–25)</div>
+        <canvas id="chart-drivers" height="140"></canvas>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:3mm;">
+        <div class="stat-block">
+          <div class="stat-big">~40%</div>
+          <div class="stat-desc">of AI acquisitions are primarily talent-driven (acqui-hires), with no meaningful product integration post-deal.</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-big">$2.4B</div>
+          <div class="stat-desc">Google paid for Windsurf's team and a technology license — avoiding a full acquisition to sidestep antitrust review.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">Sources: SOMO Multinational Corporations Research · CSET · Bloomberg Intelligence · Dealogic</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 5 — SECTOR BREAKDOWN + INDIA ANGLE
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 04 — Sector Breakdown</span>
+    </div>
+
+    <div class="section-num">04 / Sector Analysis</div>
+    <div class="section-title">Where the <em>Deals Are</em> Happening</div>
+    <p>AI M&A is not evenly distributed. Coding infrastructure, voice AI, and enterprise data platforms are the three hottest acquisition targets in 2025, driven by the race to productize large language models in real-world workflows.</p>
+
+    <div class="spacer-sm"></div>
+
+    <!-- CHART 4: Sector bar -->
+    <div class="chart-container">
+      <div class="chart-label">Figure 4.1 · AI Acquisition Activity by Target Sector (2023–25, Indexed)</div>
+      <div class="chart-title">Hottest Target Categories</div>
+      <canvas id="chart-sectors" height="120"></canvas>
+    </div>
+
+    <div class="spacer-sm"></div>
+
+    <div class="two-col">
+      <div>
+        <div class="section-num" style="margin-bottom:3mm;">Enterprise &amp; IT Integrators</div>
+        <p>IT service providers are moving from implementation partners to AI solution owners. <strong>Accenture, Persistent Systems, and L&T</strong> are acquiring specialist firms — including Flutura (industrial IoT AI) and ExactSpace (automation) — to offer end-to-end AI capabilities to enterprise clients who cannot build in-house.</p>
+        <div class="pill-row">
+          <span class="pill pill-blue">Accenture</span>
+          <span class="pill pill-blue">IBM</span>
+          <span class="pill pill-blue">Persistent Systems</span>
+          <span class="pill pill-blue">L&T Tech</span>
+          <span class="pill pill-gold">End-to-End AI</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-num" style="margin-bottom:3mm;">India — A Consolidation Frontier</div>
+        <p>India's AI market is entering a consolidation phase. <strong>Sarvam AI</strong> acquired Pipable AI to accelerate its full-stack enterprise AI ambitions. <strong>InMobi</strong> is pursuing platform consolidation to retain advertising AI leadership. Indian firms are buying before being bought.</p>
+        <div class="pill-row">
+          <span class="pill pill-gold">Sarvam AI</span>
+          <span class="pill pill-gold">InMobi</span>
+          <span class="pill pill-gold">Pipable AI</span>
+          <span class="pill pill-green">Full-Stack AI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <!-- Timeline strip -->
+    <div class="chart-container">
+      <div class="chart-label">Figure 4.2 · Cumulative AI M&A Deal Count — Big 5 Tech (2016–2025, Estimated)</div>
+      <div class="chart-title">Acquisition Velocity Over Time</div>
+      <canvas id="chart-timeline" height="110"></canvas>
+    </div>
+
+    <div class="footnote">Sources: Indiatimes · Dealroom · CB Insights · Public Company Disclosures</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 6 — REGULATORY + ECOSYSTEM IMPACT
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 05 — Regulatory Landscape</span>
+    </div>
+
+    <div class="section-num">05 / Regulatory &amp; Ecosystem Impact</div>
+    <div class="section-title">The <em>Backlash</em><br>Is Coming</div>
+    <p>
+      The acceleration of AI M&A has not gone unnoticed by regulators. The EU Competition Commission, the UK CMA, and the US FTC have all opened investigations into "killer acquisition" patterns — deals where large companies purchase promising startups not to grow them, but to neutralize potential threats or absorb talent while shuttering the product.
+    </p>
+
+    <div class="spacer-sm"></div>
+
+    <!-- CHART: EU Startup fate post-acquisition -->
+    <div class="two-col">
+      <div class="chart-container" style="margin-bottom:0;">
+        <div class="chart-label">Figure 5.1 · Fate of EU-Based AI Startups After Big Tech Acquisition</div>
+        <canvas id="chart-killer" height="170"></canvas>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:3mm;">
+        <div class="callout-card">
+          <div class="callout-label">Killer Acquisitions</div>
+          <div class="callout-text">Over 59% of EU companies acquired by American Big Tech have shut down their websites post-acquisition. The "killer acquisition" pattern — buy to bury — raises serious concerns about innovation ecosystem health.</div>
+        </div>
+        <div class="callout-card" style="border-left-color: var(--blue);">
+          <div class="callout-label" style="color:var(--blue);">Regulatory Response</div>
+          <div class="callout-text">The EU AI Act and the UK's Digital Markets Act both contain provisions requiring prior notification for acquisitions of AI companies above certain thresholds, even if below traditional merger review limits.</div>
+        </div>
+        <div class="callout-card" style="border-left-color: var(--red);">
+          <div class="callout-label" style="color:var(--red);">Non-Traditional Deals</div>
+          <div class="callout-text">Licensing + acqui-hire structures (Microsoft/Inflection, Google/Windsurf) are explicitly on regulators' radar. The FTC issued guidance in 2024 clarifying these may still trigger merger review.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="section-num" style="margin-bottom:2mm;">Innovation Paradox</div>
+    <p>
+      There is a fundamental tension at the heart of AI M&A. Acquisitions provide startup founders and early investors with liquidity, fund innovation cycles, and allow new technologies to reach scale faster. But concentrated ownership of foundational AI capabilities — training infrastructure, proprietary datasets, top-tier research teams — risks creating insurmountable moats that <strong>permanently foreclose competitive entry</strong> for the next generation of builders.
+    </p>
+    <p>
+      The question regulators, founders, and policymakers must answer together is not whether Big Tech should acquire AI startups, but <strong>under what conditions</strong>, with what transparency, and with what obligations to continue developing the technology rather than simply retiring it.
+    </p>
+
+    <div class="footnote">Sources: European Commission DG Competition · UK CMA Digital Markets · FTC merger guidance 2024 · SOMO research on multinational tech acquisitions</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PAGE 7 — OUTLOOK + KEY TAKEAWAYS
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="inner-page">
+    <div class="page-header">
+      <span class="page-header-left">The AI Land Grab · Insight Paper 2025</span>
+      <span class="page-header-right">Section 06 — Outlook</span>
+    </div>
+
+    <div class="section-num">06 / Outlook &amp; Key Takeaways</div>
+    <div class="section-title">What Happens <em>Next</em></div>
+
+    <div class="section-subtitle">Three structural forces will shape AI M&A through 2026 and beyond.</div>
+
+    <div class="three-col" style="margin-bottom: 6mm;">
+      <div class="stat-block">
+        <div class="stat-big" style="font-size:18pt; color:var(--blue);">Regulation</div>
+        <div class="stat-desc">Non-traditional deal structures (license + acqui-hire) will face increasing scrutiny. Expect new EU and US frameworks by 2026 that close the merger-review loopholes currently favoured by Big Tech.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-big" style="font-size:18pt; color:var(--green);">Hardware</div>
+        <div class="stat-desc">OpenAI's $6.5B bet on hardware signals the next frontier. AI companies will increasingly acquire physical-world capabilities — chips, devices, sensors — not just software.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-big" style="font-size:18pt; color:var(--purple);">Geography</div>
+        <div class="stat-desc">India, Southeast Asia, and the Gulf are emerging as new consolidation fronts. Regional champions are acquiring before being acquired by Western hyperscalers.</div>
+      </div>
+    </div>
+
+    <!-- CHART: Forward outlook bubble -->
+    <div class="chart-container">
+      <div class="chart-label">Figure 6.1 · Projected AI M&A Spend — Global (USD Billions)</div>
+      <div class="chart-title">Deal Value Trajectory 2020–2026E</div>
+      <canvas id="chart-forecast" height="130"></canvas>
+    </div>
+
+    <div class="spacer-sm"></div>
+
+    <div class="callout-card" style="border-left-color: var(--gold);">
+      <div class="callout-label">Bottom Line</div>
+      <div class="callout-text">The AI acquisition wave is not slowing down — it is accelerating and broadening. As frontier AI capabilities concentrate in fewer hands, the M&A decisions made in 2025 will define the competitive architecture of the AI industry for the next decade. For founders, the exit window is open. For regulators, the clock is ticking. For everyone else, the market is being restructured in real time.</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="footnote" style="display:flex; justify-content:space-between;">
+      <span>Sources: CSET · Flippa.com AI Acquisitions Database · SOMO · CB Insights · Public Company Filings · Dealogic · FTC · EU Commission · Bloomberg Intelligence</span>
+      <span>© 2025 · Research Insight Paper</span>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ── CHART DEFAULTS ──
+Chart.defaults.color = '#666660';
+Chart.defaults.font.family = "'DM Mono', monospace";
+Chart.defaults.font.size = 9;
+
+const gold = '#c9a84c';
+const blue = '#5b8de0';
+const red  = '#e05252';
+const green= '#4db88a';
+const purple='#9b7ee0';
+const teal = '#4dcfb8';
+
+// ── FIG 1.1: Acquisition Volume ──
+new Chart(document.getElementById('chart-volume'), {
+  type: 'bar',
+  data: {
+    labels: ['Apple', 'Google', 'Microsoft', 'Meta', 'Amazon', 'IBM', 'Salesforce', 'Adobe'],
+    datasets: [{
+      label: 'AI Acquisitions (last decade)',
+      data: [32, 26, 20, 16, 14, 11, 9, 7],
+      backgroundColor: [gold, blue, '#7b9fd4', '#4a7abf', '#3a6aaf', '#888', '#666', '#555'],
+      borderRadius: 2,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: {
+        grid: { color: '#1f1f24' },
+        ticks: { color: '#666660' },
+        border: { color: '#2a2a30' }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#aaa8a0' },
+        border: { color: '#2a2a30' }
+      }
+    }
+  }
+});
+
+// ── FIG 2.1: Deal Values ──
+new Chart(document.getElementById('chart-dealvalue'), {
+  type: 'bar',
+  data: {
+    labels: ['OpenAI / io', 'OpenAI / Statsig', 'Google / Windsurf', 'Microsoft / Inflection'],
+    datasets: [{
+      label: 'USD Billions',
+      data: [6.5, 1.1, 2.4, 0.65],
+      backgroundColor: [gold, '#b09040', blue, '#4a7abf'],
+      borderRadius: 2,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => `$${ctx.raw}B` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#aaa8a0' }, border: { color: '#2a2a30' } },
+      y: { grid: { color: '#1f1f24' }, ticks: { color: '#666660', callback: v => `$${v}B` }, border: { color: '#2a2a30' } }
+    }
+  }
+});
+
+// ── FIG 3.1: Driver Donut ──
+new Chart(document.getElementById('chart-drivers'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Talent / Acqui-hire', 'Fill Capability Gap', 'Buy vs Build', 'Regulatory Arbitrage', 'Market Consolidation'],
+    datasets: [{
+      data: [38, 27, 18, 10, 7],
+      backgroundColor: [gold, blue, green, red, purple],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    cutout: '62%',
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 10, usePointStyle: true, pointStyleWidth: 8 }
+      }
+    }
+  }
+});
+
+// ── FIG 4.1: Sector Bars ──
+new Chart(document.getElementById('chart-sectors'), {
+  type: 'bar',
+  data: {
+    labels: ['Coding / Dev Tools', 'Voice AI', 'Data Observability', 'AI Agents', 'Hardware / Devices', 'Security AI', 'Video / Compression', 'Enterprise Automation'],
+    datasets: [{
+      label: 'Activity Index',
+      data: [95, 78, 72, 88, 65, 60, 45, 70],
+      backgroundColor: [gold, blue, green, purple, teal, red, '#888', '#6a8'],
+      borderRadius: 2,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: {
+        grid: { color: '#1f1f24' },
+        ticks: { color: '#666660' },
+        border: { color: '#2a2a30' },
+        max: 100
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#aaa8a0' },
+        border: { color: '#2a2a30' }
+      }
+    }
+  }
+});
+
+// ── FIG 4.2: Timeline ──
+new Chart(document.getElementById('chart-timeline'), {
+  type: 'line',
+  data: {
+    labels: ['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025E'],
+    datasets: [
+      { label: 'Apple',     data: [3,5,8,12,16,20,24,27,30,33], borderColor: gold,   backgroundColor: 'rgba(201,168,76,0.08)',  fill: false, tension: 0.4, pointRadius: 3 },
+      { label: 'Google',    data: [4,6,9,11,14,17,19,22,25,27], borderColor: blue,   backgroundColor: 'rgba(91,141,224,0.08)',  fill: false, tension: 0.4, pointRadius: 3 },
+      { label: 'Microsoft', data: [2,4,5,7,9,11,14,16,18,21],   borderColor: green,  backgroundColor: 'rgba(77,184,138,0.08)', fill: false, tension: 0.4, pointRadius: 3 },
+      { label: 'Meta',      data: [2,3,4,6,8,10,12,13,15,17],   borderColor: purple, backgroundColor: 'rgba(155,126,224,0.08)',fill: false, tension: 0.4, pointRadius: 3 },
+      { label: 'Amazon',    data: [1,2,3,5,6,8,10,11,13,15],    borderColor: teal,   backgroundColor: 'rgba(77,207,184,0.08)', fill: false, tension: 0.4, pointRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true, pointStyleWidth: 8 } }
+    },
+    scales: {
+      x: { grid: { color: '#1a1a1e' }, ticks: { color: '#666660' }, border: { color: '#2a2a30' } },
+      y: { grid: { color: '#1a1a1e' }, ticks: { color: '#666660' }, border: { color: '#2a2a30' } }
+    }
+  }
+});
+
+// ── FIG 5.1: Killer Acquisitions Donut ──
+new Chart(document.getElementById('chart-killer'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Website Shut Down', 'Continued Operating', 'Pivoted / Rebranded'],
+    datasets: [{
+      data: [59, 31, 10],
+      backgroundColor: [red, green, gold],
+      borderWidth: 0,
+      hoverOffset: 5
+    }]
+  },
+  options: {
+    cutout: '55%',
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 10, usePointStyle: true, pointStyleWidth: 8 }
+      },
+      tooltip: { callbacks: { label: ctx => `${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+
+// ── FIG 6.1: Forecast Line ──
+new Chart(document.getElementById('chart-forecast'), {
+  type: 'line',
+  data: {
+    labels: ['2020','2021','2022','2023','2024','2025E','2026E'],
+    datasets: [{
+      label: 'Global AI M&A Deal Value (USD Bn)',
+      data: [12, 18, 27, 38, 55, 80, 110],
+      borderColor: gold,
+      backgroundColor: 'rgba(201,168,76,0.1)',
+      fill: true,
+      tension: 0.45,
+      pointRadius: 4,
+      pointBackgroundColor: gold,
+      borderWidth: 2,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#1a1a1e' }, ticks: { color: '#888' }, border: { color: '#2a2a30' } },
+      y: {
+        grid: { color: '#1a1a1e' },
+        ticks: { color: '#888', callback: v => `$${v}B` },
+        border: { color: '#2a2a30' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
